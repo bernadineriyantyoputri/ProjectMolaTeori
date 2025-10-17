@@ -45,13 +45,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
     },
   ];
 
-  // Fungsi ketika icon di bottom nav diklik
   void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;
     });
 
-    // Jika yang diklik adalah ikon profile, arahkan ke halaman profil
     if (index == 3) {
       Navigator.pushNamed(context, '/profile');
     }
@@ -67,7 +65,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Header 
+              // Header
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -98,14 +96,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     },
                     child: const CircleAvatar(
                       radius: 22,
-                      backgroundImage: AssetImage('assets/images/profilee.png'),
+                      backgroundImage:
+                          AssetImage('assets/images/profilee.png'),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 25),
+              const SizedBox(height: 20),
 
-              // Tombol kategori 
+              // Tombol kategori
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -114,17 +113,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   categoryButton('Non-Coffee', false),
                 ],
               ),
-              const SizedBox(height: 25),
+              const SizedBox(height: 15),
 
-              // Daftar produk
+              // Gunakan Expanded agar  tidak overflow
               Expanded(
                 child: GridView.builder(
+                  padding: const EdgeInsets.only(bottom: 80), 
                   itemCount: drinks.length,
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  gridDelegate:
+                      const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
-                    childAspectRatio: 0.75,
-                    crossAxisSpacing: 15,
                     mainAxisSpacing: 15,
+                    crossAxisSpacing: 15,
+                    childAspectRatio: 0.63,
                   ),
                   itemBuilder: (context, index) {
                     final drink = drinks[index];
@@ -155,67 +156,71 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               fit: BoxFit.cover,
                             ),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.all(8),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    const Icon(Icons.star,
-                                        color: Colors.amber, size: 16),
-                                    const SizedBox(width: 4),
-                                    Text(
-                                      drink['rating'].toString(),
-                                      style: const TextStyle(fontSize: 12),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  drink['name'],
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 14,
+                          Expanded( // isi card ikut menyesuaikan tinggi
+                            child: Padding(
+                              padding: const EdgeInsets.all(8),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      const Icon(Icons.star,
+                                          color: Colors.amber, size: 16),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        drink['rating'].toString(),
+                                        style:
+                                            const TextStyle(fontSize: 12),
+                                      ),
+                                    ],
                                   ),
-                                ),
-                                Text(
-                                  drink['desc'],
-                                  maxLines: 3,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    color: Colors.grey,
-                                    fontSize: 12,
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    drink['name'],
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14,
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(height: 6),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      drink['price'],
-                                      style: const TextStyle(
-                                        color: Colors.brown,
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 13,
-                                      ),
+                                  Text(
+                                    drink['desc'],
+                                    maxLines: 3,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      color: Colors.grey,
+                                      fontSize: 12,
                                     ),
-                                    Container(
-                                      decoration: BoxDecoration(
-                                        color: Colors.brown,
-                                        borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  const Spacer(),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        drink['price'],
+                                        style: const TextStyle(
+                                          color: Colors.brown,
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 13,
+                                        ),
                                       ),
-                                      padding: const EdgeInsets.all(6),
-                                      child: const Icon(
-                                        Icons.add,
-                                        color: Colors.white,
-                                        size: 18,
+                                      Container(
+                                        decoration: BoxDecoration(
+                                          color: Colors.brown,
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                        ),
+                                        padding: const EdgeInsets.all(6),
+                                        child: const Icon(
+                                          Icons.add,
+                                          color: Colors.white,
+                                          size: 18,
+                                        ),
                                       ),
-                                    ),
-                                  ],
-                                ),
-                              ],
+                                    ],
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ],
@@ -229,7 +234,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ),
       ),
 
-      // Bottom Navigation
+      // Bottom Navigation Bar
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
@@ -255,7 +260,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  // Widget tombol kategori
   static Widget categoryButton(String label, bool isSelected) {
     return Expanded(
       child: ElevatedButton(
