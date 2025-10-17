@@ -18,7 +18,7 @@ class SignupScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // 🔹 Logo aplikasi di atas
+              //  Logo aplikasi di atas
               Image.asset(
                 'assets/images/logokopi.png',
                 height: 150,
